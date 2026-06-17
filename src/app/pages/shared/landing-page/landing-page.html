@@ -1,4 +1,245 @@
-<div class="landing-page-container">
-  <h2>LandingPage works!</h2>
-  <!-- TODO: Implement layout and features -->
+<div class="landing-container">
+  <!-- Top navigation bar -->
+  <header class="landing-header">
+    <div class="header-content">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#head-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="url(#head-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="url(#head-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="head-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8b5cf6" />
+              <stop offset="1" stop-color="#5c4dff" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">RASD <small class="brand-ar">رصد</small></span>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#stats">الأرقام</a>
+        <a href="#pricing">الأسعار</a>
+      </nav>
+
+      <div class="header-actions">
+        <a routerLink="/login" class="btn-login">تسجيل الدخول</a>
+        <a routerLink="/register" class="btn btn-primary btn-cta">ابدأ مجاناً</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape-glow glow-1"></div>
+      <div class="shape-glow glow-2"></div>
+    </div>
+    
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-tag">✨ منصة إدارة الأعمال الذكية المتكاملة</div>
+        <h1>أدر أعمالك، راقب نموك، وحقق أهدافك مع <span class="animate-gradient-text">رصد</span></h1>
+        <p>نظام ذكي متكامل مصمم خصيصاً لمساعدتك في إدارة المبيعات (CRM)، وتتبع الحضور والمهام للموظفين، وتدقيق المعاملات المالية والفواتير بدقة فائقة وبشكل انسيابي.</p>
+        
+        <div class="hero-buttons">
+          <a routerLink="/register" class="btn btn-primary btn-lg">ابدأ التجربة المجانية الآن</a>
+          <a routerLink="/app/owner/dashboard" class="btn btn-secondary btn-lg">تجربة لوحة التحكم التجريبية</a>
+        </div>
+
+        <div class="hero-trust">
+          <span class="trust-title">محل ثقة أكثر من +1,200 شركة ريادية</span>
+          <div class="trust-logos">
+            <span>Enterprise</span>
+            <span>Fintech Hub</span>
+            <span>Tech Arabia</span>
+            <span>Saudi Retail</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-graphic">
+        <!-- Modern SVG Mockup of UI -->
+        <div class="mockup-window animate-float">
+          <div class="mockup-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="mockup-url">app.rasd.io/dashboard</span>
+          </div>
+          <div class="mockup-body">
+            <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="svg-mockup">
+              <!-- Grid Background -->
+              <rect width="400" height="250" fill="#0f172a" rx="8"/>
+              <g opacity="0.1" stroke="#334155" stroke-width="0.5">
+                <line x1="0" y1="50" x2="400" y2="50"/>
+                <line x1="0" y1="100" x2="400" y2="100"/>
+                <line x1="0" y1="150" x2="400" y2="150"/>
+                <line x1="0" y1="200" x2="400" y2="200"/>
+                <line x1="80" y1="0" x2="80" y2="250"/>
+                <line x1="160" y1="0" x2="160" y2="250"/>
+                <line x1="240" y1="0" x2="240" y2="250"/>
+                <line x1="320" y1="0" x2="320" y2="250"/>
+              </g>
+              
+              <!-- Sidebar mock -->
+              <rect x="0" y="0" width="80" height="250" fill="#070a13" rx="8"/>
+              <rect x="15" y="20" width="50" height="10" rx="3" fill="#3b82f6" opacity="0.3"/>
+              <circle cx="30" cy="55" r="5" fill="#64748b"/>
+              <circle cx="30" cy="75" r="5" fill="#5c4dff"/>
+              <circle cx="30" cy="95" r="5" fill="#64748b"/>
+              
+              <!-- Topbar mock -->
+              <rect x="80" y="0" width="320" height="40" fill="#070a13" opacity="0.5"/>
+              <circle cx="370" cy="20" r="10" fill="#38bdf8"/>
+              <rect x="100" y="15" width="100" height="10" rx="3" fill="#1e293b"/>
+              
+              <!-- Cards mock -->
+              <rect x="95" y="55" width="90" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <text x="105" y="75" fill="#94a3b8" font-size="8" font-family="sans-serif">المبيعات الإجمالية</text>
+              <text x="105" y="95" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">$14,230</text>
+              <rect x="105" y="102" width="40" height="5" rx="2.5" fill="#10b981"/>
+
+              <rect x="195" y="55" width="90" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <text x="205" y="75" fill="#94a3b8" font-size="8" font-family="sans-serif">الموظفين النشطين</text>
+              <text x="205" y="95" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">48 / 50</text>
+              <rect x="205" y="102" width="60" height="5" rx="2.5" fill="#3b82f6"/>
+
+              <rect x="295" y="55" width="90" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <text x="305" y="75" fill="#94a3b8" font-size="8" font-family="sans-serif">نسبة إنجاز المهام</text>
+              <text x="305" y="95" fill="#fff" font-size="12" font-weight="bold" font-family="sans-serif">94.2%</text>
+              <rect x="305" y="102" width="55" height="5" rx="2.5" fill="#f59e0b"/>
+
+              <!-- Large chart area mock -->
+              <rect x="95" y="130" width="290" height="100" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+              <path d="M110 200 L150 170 L200 180 L250 150 L300 160 L360 140" fill="none" stroke="url(#chart-grad)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M110 200 L150 170 L200 180 L250 150 L300 160 L360 140 L360 215 L110 215 Z" fill="url(#chart-area-grad)" opacity="0.15"/>
+              
+              <defs>
+                <linearGradient id="chart-grad" x1="110" y1="140" x2="360" y2="200">
+                  <stop stop-color="#3b82f6"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+                <linearGradient id="chart-area-grad" x1="0" y1="140" x2="0" y2="215">
+                  <stop stop-color="#8b5cf6"/>
+                  <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="features-section">
+    <div class="section-header">
+      <span class="sub-title">مميزات نظام رصد</span>
+      <h2>بنية تحتية متطورة لتنظيم وتوسيع شركتك</h2>
+      <p>يجمع نظام رصد كل الأدوات التي تحتاجها للتحكم في عملياتك اليومية في تطبيق ويب متكامل ومزود بذكاء اصطناعي.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon icon-crm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <h3>إدارة صفقات المبيعات (CRM)</h3>
+        <p>تتبع الأنبوب البيعي لصفقاتك خطوة بخطوة، ونظم عمل ممثلي المبيعات، وتواصل مع العملاء بشكل فوري وفعّال لزيادة أرباحك.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon icon-hr">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        </div>
+        <h3>إدارة الحضور والمهام</h3>
+        <p>تسجيل حضور وانصراف الموظفين، إدارة طلبات الإجازات والموافقات عليها، وتعيين المهام ومراقبة الأداء بمؤشرات واضحة.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon icon-finance">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        </div>
+        <h3>الفواتير والإدارة المالية</h3>
+        <p>قم بإصدار فواتير احترافية لعملائك، وتابع التدفق المالي، وقم بجدولة التقارير المالية الدورية بدقة وسهولة متناهية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section id="stats" class="stats-section">
+    <div class="stats-wrapper">
+      <div class="stat-item">
+        <span class="stat-number">+99.8%</span>
+        <span class="stat-label">نسبة رضا وثقة العملاء</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50M+</span>
+        <span class="stat-label">معاملات مالية ومبيعات مدارة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">دعم فني وتوجيه ذكي مستمر</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing-section">
+    <div class="section-header">
+      <span class="sub-title">باقات الاستخدام</span>
+      <h2>أسعار مرنة تناسب طموح شركتك</h2>
+      <p>اختر الباقة المناسبة لحجم أعمالك الحالي، وقم بالترقية في أي وقت مع نمو شركتك.</p>
+    </div>
+
+    <div class="pricing-cards">
+      <!-- Starter Package -->
+      <div class="price-card">
+        <div class="price-header">
+          <h3>الباقة الأساسية</h3>
+          <div class="price-amount"><span class="val">99</span> <span class="unit">دولار / شهرياً</span></div>
+          <p>مثالية للمؤسسات الناشئة والفرق الصغيرة حتى 10 موظفين.</p>
+        </div>
+        <ul class="price-features">
+          <li>لوحة تحكم أساسية للمالك</li>
+          <li>إدارة حتى 5 صفقات مبيعات نشطة</li>
+          <li>تتبع حضور ومهام الموظفين</li>
+          <li>تقارير مالية وفواتير مبسطة</li>
+        </ul>
+        <a routerLink="/register" class="price-btn">ابدأ التجربة المجانية</a>
+      </div>
+
+      <!-- Professional Package -->
+      <div class="price-card featured">
+        <div class="card-badge">الأكثر شعبية</div>
+        <div class="price-header">
+          <h3>الباقة الاحترافية</h3>
+          <div class="price-amount"><span class="val">249</span> <span class="unit">دولار / شهرياً</span></div>
+          <p>مثالية للشركات المتوسطة والفرق المتنامية حتى 50 موظف.</p>
+        </div>
+        <ul class="price-features">
+          <li>كل ميزات الباقة الأساسية</li>
+          <li>إدارة صفقات مبيعات غير محدودة</li>
+          <li>أدوات التنبؤ المالي المتقدمة</li>
+          <li>المساعد الذكي (AI Assistant) المتكامل</li>
+          <li>دعم فني مخصص على مدار الساعة</li>
+        </ul>
+        <a routerLink="/register" class="price-btn featured-btn">اشترك الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="footer-content">
+      <p class="copyright">© 2026 رصد (Rasd) - نظام الإدارة المتكاملة. جميع الحقوق محفوظة.</p>
+      <div class="footer-links">
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">شروط الخدمة</a>
+        <a href="#">تواصل معنا</a>
+      </div>
+    </div>
+  </footer>
 </div>

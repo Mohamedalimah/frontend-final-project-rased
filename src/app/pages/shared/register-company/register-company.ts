@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-register-company',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './register-company.html',
   styleUrl: './register-company.css'
 })
 export class RegisterCompany {
-  // TODO: Implement component properties and methods
 }

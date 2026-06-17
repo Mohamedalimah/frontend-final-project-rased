@@ -1,1 +1,387 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+@font-face {
+  font-family: 'AH Kufi New 2025';
+  src: url('/assets/fonts/ah-kufi-new-2025.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  /* Color Palette - Custom Premium Look */
+  --primary: #5c4dff;
+  --primary-hover: #4535e6;
+  --primary-light: rgba(92, 77, 255, 0.07);
+  --primary-glow: rgba(92, 77, 255, 0.15);
+  
+  --secondary: #0ea5e9;
+  --secondary-hover: #0284c7;
+  --secondary-light: rgba(14, 165, 233, 0.07);
+
+  --success: #10b981;
+  --success-light: rgba(16, 185, 129, 0.08);
+  --success-hover: #059669;
+
+  --warning: #f59e0b;
+  --warning-light: rgba(245, 158, 11, 0.08);
+  --warning-hover: #d97706;
+
+  --danger: #f43f5e;
+  --danger-light: rgba(244, 63, 94, 0.08);
+  --danger-hover: #e11d48;
+
+  --info: #3b82f6;
+  --info-light: rgba(59, 130, 246, 0.08);
+
+  /* Backgrounds */
+  --bg-base: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-sidebar: #0b0f19;
+  --bg-sidebar-hover: #1e293b;
+  --bg-navbar: rgba(255, 255, 255, 0.8);
+  
+  /* Text Colors */
+  --text-title: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-sidebar: #94a3b8;
+  --text-sidebar-active: #f8fafc;
+
+  /* Borders & Shadows */
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --border-hover: #cbd5e1;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 18px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  --shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --shadow-primary: 0 4px 14px 0 rgba(92, 77, 255, 0.25);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Animations */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Fonts */
+  --font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-arabic-modern: 'Cairo', 'Tajawal', sans-serif;
+}
+
+:root.dark-theme {
+  --bg-base: #0b0f19;
+  --bg-card: #151c2c;
+  --bg-navbar: rgba(21, 28, 44, 0.85);
+  
+  --text-title: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --border: #1e293b;
+  --border-light: #121926;
+  --border-hover: #334155;
+  
+  --primary-light: rgba(92, 77, 255, 0.15);
+  --primary-glow: rgba(92, 77, 255, 0.3);
+}
+
+/* Global Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Common Layout Components */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+input, select, textarea {
+  font-family: inherit;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+/* Shared UI Components & Utilities */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-title);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background-color: var(--border-light);
+  border-color: var(--border-hover);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.badge-success {
+  background-color: var(--success-light);
+  color: var(--success);
+}
+
+.badge-warning {
+  background-color: var(--warning-light);
+  color: var(--warning);
+}
+
+.badge-danger {
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.badge-info {
+  background-color: var(--info-light);
+  color: var(--info);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+/* Headings with Modern Cairo Arabic Font for premium tech SaaS branding */
+h1, h2, h3, h4, h5, h6, 
+.brand-name .ar, 
+.brand-ar, 
+.decor-content h3,
+.hero-text h1,
+.section-header h2 {
+  font-family: var(--font-arabic-modern), sans-serif;
+  font-weight: 700;
+}
+
+/* Eye-Catching Premium Animations */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes border-glow-flow {
+  0% { border-color: rgba(92, 77, 255, 0.4); box-shadow: 0 0 10px rgba(92, 77, 255, 0.15); }
+  50% { border-color: rgba(14, 165, 233, 0.6); box-shadow: 0 0 25px rgba(14, 165, 233, 0.35); }
+  100% { border-color: rgba(92, 77, 255, 0.4); box-shadow: 0 0 10px rgba(92, 77, 255, 0.15); }
+}
+
+@keyframes floating-updown {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes reveal-slide-up {
+  0% { opacity: 0; transform: translateY(35px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(92, 77, 255, 0.4)); }
+  50% { filter: drop-shadow(0 0 15px rgba(92, 77, 255, 0.8)); }
+}
+
+@keyframes progress-load {
+  from { width: 0; }
+}
+
+/* Animation Classes */
+.animate-gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, #a78bfa 35%, var(--secondary) 70%, var(--primary) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 6s linear infinite;
+}
+
+.animate-float {
+  animation: floating-updown 6s ease-in-out infinite;
+}
+
+.animate-reveal {
+  animation: reveal-slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.glow-border-animate {
+  animation: border-glow-flow 4s ease-in-out infinite;
+}
+
+.glow-pulse-animate {
+  animation: glow-pulse 3s infinite ease-in-out;
+}
+
+/* High Fidelity Dynamic Interactivity (Micro-interactions) */
+.card, .stat-card, .price-card, .health-card {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              border-color 0.3s ease !important;
+}
+
+.card:hover, .stat-card:hover, .price-card:hover, .health-card:hover {
+  transform: translateY(-8px) scale(1.012);
+  box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.08), 
+              0 10px 20px -5px rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(92, 77, 255, 0.3) !important;
+}
+
+/* Button & Action Clicks */
+.btn, .action-btn, .btn-logout, .action-grid-btn, .price-btn, .btn-login {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              background-color var(--transition-fast), 
+              box-shadow var(--transition-fast),
+              border-color var(--transition-fast) !important;
+}
+
+.btn:active, .action-btn:active, .btn-logout:active, .action-grid-btn:active, .price-btn:active, .btn-login:active {
+  transform: scale(0.96) !important;
+}
+
+/* Interactive tables hover */
+.dashboard-table tbody tr, .system-table tbody tr {
+  transition: background-color var(--transition-fast), 
+              transform 0.2s ease;
+}
+
+.dashboard-table tbody tr:hover, .system-table tbody tr:hover {
+  background-color: var(--border-light) !important;
+  transform: scale(1.002);
+}
+
+/* Dynamic active progress bar loaders */
+.progress-bar-fill {
+  animation: progress-load 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Input Focus Smooth transitions */
+.input-wrapper input {
+  transition: border-color 0.25s ease, 
+              box-shadow 0.25s ease, 
+              transform 0.25s ease !important;
+}
+
+.input-wrapper input:focus {
+  transform: translateY(-1px);
+}
+
+/* Sun/Moon Toggle Visibility in Navbar */
+:root:not(.dark-theme) .sun-icon {
+  display: none;
+}
+:root.dark-theme .moon-icon {
+  display: none;
+}
+.theme-toggle {
+  color: var(--text-body);
+}
+.theme-toggle:hover {
+  color: var(--primary);
+}

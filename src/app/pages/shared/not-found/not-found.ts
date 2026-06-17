@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-not-found',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './not-found.html',
   styleUrl: './not-found.css'
 })
-export class NotFound {
-  // TODO: Implement component properties and methods
-}
+export class NotFound {}

@@ -1,4 +1,327 @@
-<div class="sidebar-container">
-  <h2>Sidebar works!</h2>
-  <!-- TODO: Implement layout and features -->
+<div class="sidebar-wrapper">
+  <!-- Brand Section -->
+  <div class="sidebar-brand">
+    <div class="brand-logo glow-pulse-animate">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8b5cf6" />
+            <stop offset="1" stop-color="#5c4dff" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-name">
+      <span class="en">RASD</span>
+      <span class="ar">رصد</span>
+    </div>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="sidebar-nav">
+    
+    <!-- 1. SYSTEM ADMIN -->
+    @if (role() === 'system-admin') {
+      <div class="nav-group-label">إدارة النظام</div>
+      
+      <a routerLink="/app/sys-admin/overview" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <span class="nav-label">مراقبة الخوادم <small class="lbl-en">Overview</small></span>
+      </a>
+
+      <a routerLink="/app/sys-admin/tenants" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+        </div>
+        <span class="nav-label">إدارة الشركات المشتركة <small class="lbl-en">Tenants</small></span>
+      </a>
+    }
+
+    <!-- 2. OWNER ADMIN -->
+    @if (role() === 'owner-admin') {
+      <div class="nav-group-label">اللوحة الرئيسية</div>
+      
+      <a routerLink="/app/owner/dashboard" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <span class="nav-label">لوحة التحكم <small class="lbl-en">Dashboard</small></span>
+      </a>
+
+      <div class="nav-group-label">الإدارة والعمليات</div>
+
+      <a routerLink="/app/owner/users" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <span class="nav-label">إدارة المستخدمين <small class="lbl-en">Users</small></span>
+      </a>
+
+      <a routerLink="/app/owner/deals" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <span class="nav-label">صفقات المبيعات <small class="lbl-en">Deals</small></span>
+      </a>
+
+      <a routerLink="/app/owner/leaves" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <span class="nav-label">طلبات الإجازات <small class="lbl-en">Leaves</small></span>
+        <span class="nav-badge success">3 جديد</span>
+      </a>
+
+      <a routerLink="/app/owner/reports" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <span class="nav-label">التقارير المالية <small class="lbl-en">Reports</small></span>
+      </a>
+
+      <div class="nav-group-label">الأدوات الذكية</div>
+
+      <a routerLink="/app/owner/ai-assistant" routerLinkActive="active" class="nav-item highlight">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#ai-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <span class="nav-label">المساعد الذكي <small class="lbl-en">AI Assistant</small></span>
+      </a>
+
+      <a routerLink="/app/owner/settings" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </div>
+        <span class="nav-label">الإعدادات <small class="lbl-en">Settings</small></span>
+      </a>
+    }
+
+    <!-- 3. ACCOUNTANT -->
+    @if (role() === 'accountant') {
+      <div class="nav-group-label">إدارة المالية</div>
+      
+      <a routerLink="/app/accountant/finance" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <span class="nav-label">نظرة مالية عامة <small class="lbl-en">Finance</small></span>
+      </a>
+
+      <a routerLink="/app/accountant/invoices" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <span class="nav-label">الفواتير المستندة <small class="lbl-en">Invoices</small></span>
+      </a>
+
+      <a routerLink="/app/accountant/customers" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+        </div>
+        <span class="nav-label">سجل العملاء <small class="lbl-en">Customers</small></span>
+      </a>
+    }
+
+    <!-- 4. SALES MANAGER -->
+    @if (role() === 'sales-manager') {
+      <div class="nav-group-label">إدارة المبيعات</div>
+      
+      <a routerLink="/app/sales-manager/dashboard" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <span class="nav-label">لوحة مبيعات المشرف <small class="lbl-en">Dashboard</small></span>
+      </a>
+
+      <a routerLink="/app/sales-manager/team" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <span class="nav-label">فريق المبيعات <small class="lbl-en">Sales Team</small></span>
+      </a>
+
+      <a routerLink="/app/sales-manager/customers" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+        </div>
+        <span class="nav-label">إدارة العملاء <small class="lbl-en">Customers</small></span>
+      </a>
+
+      <a routerLink="/app/sales-manager/deals" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <span class="nav-label">خط أنابيب الصفقات <small class="lbl-en">Pipeline</small></span>
+      </a>
+
+      <a routerLink="/app/sales-manager/tasks" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <span class="nav-label">المهام والمتابعات <small class="lbl-en">Tasks</small></span>
+      </a>
+
+      <a routerLink="/app/sales-manager/ai-assistant" routerLinkActive="active" class="nav-item highlight">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#ai-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <span class="nav-label">مساعد المبيعات الذكي <small class="lbl-en">AI Agent</small></span>
+      </a>
+    }
+
+    <!-- 5. EMPLOYEE MANAGER -->
+    @if (role() === 'employee-manager') {
+      <div class="nav-group-label">إدارة العمليات والموظفين</div>
+      
+      <a routerLink="/app/emp-manager/team" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <span class="nav-label">إدارة شؤون الموظفين <small class="lbl-en">Team</small></span>
+      </a>
+
+      <a routerLink="/app/emp-manager/tasks" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <span class="nav-label">لوحة مهام الموظفين <small class="lbl-en">Tasks Board</small></span>
+      </a>
+
+      <a routerLink="/app/emp-manager/meetings" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <span class="nav-label">جدولة الاجتماعات <small class="lbl-en">Meetings</small></span>
+      </a>
+
+      <a routerLink="/app/emp-manager/leaves" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <span class="nav-label">طلبات إجازات القسم <small class="lbl-en">Leaves</small></span>
+      </a>
+
+      <a routerLink="/app/emp-manager/attendance" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        </div>
+        <span class="nav-label">مراقبة الحضور اليومي <small class="lbl-en">Attendance</small></span>
+      </a>
+    }
+
+    <!-- 6. REGULAR EMPLOYEE -->
+    @if (role() === 'employee') {
+      <div class="nav-group-label">العمل المكتبي للموظف</div>
+      
+      <a routerLink="/app/employee/tasks" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <span class="nav-label">مهامي اليومية <small class="lbl-en">My Tasks</small></span>
+      </a>
+
+      <a routerLink="/app/employee/attendance" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <span class="nav-label">سجل الحضور والغياب <small class="lbl-en">Attendance</small></span>
+      </a>
+
+      <a routerLink="/app/employee/leaves" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <span class="nav-label">تقديم إجازة <small class="lbl-en">Leaves</small></span>
+      </a>
+
+      <a routerLink="/app/employee/profile" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <span class="nav-label">الملف التعريفي <small class="lbl-en">Profile</small></span>
+      </a>
+    }
+
+    <!-- 7. SALES REPRESENTATIVE -->
+    @if (role() === 'sales-rep') {
+      <div class="nav-group-label">أعمال المبيعات</div>
+      
+      <a routerLink="/app/sales-rep/dashboard" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <span class="nav-label">لوحة مبيعاتي <small class="lbl-en">My Dashboard</small></span>
+      </a>
+
+      <a routerLink="/app/sales-rep/customers" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+        </div>
+        <span class="nav-label">عملائي المسجلين <small class="lbl-en">My Customers</small></span>
+      </a>
+
+      <a routerLink="/app/sales-rep/deals" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <span class="nav-label">صفقاتي الحالية <small class="lbl-en">My Deals</small></span>
+      </a>
+
+      <a routerLink="/app/sales-rep/tasks" routerLinkActive="active" class="nav-item">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <span class="nav-label">مهامي ومواعيدي <small class="lbl-en">My Tasks</small></span>
+      </a>
+
+      <a routerLink="/app/sales-rep/ai-assistant" routerLinkActive="active" class="nav-item highlight">
+        <div class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#ai-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <span class="nav-label">مساعد المبيعات الذكي <small class="lbl-en">AI Agent</small></span>
+      </a>
+    }
+
+  </nav>
+
+  <!-- User Section Footer -->
+  @if (currentUser()) {
+    <div class="sidebar-user">
+      <div class="user-avatar">
+        <div class="avatar-img">{{ currentUser()?.avatarInitials }}</div>
+        <span class="status-indicator online"></span>
+      </div>
+      <div class="user-info">
+        <div class="user-name">{{ currentUser()?.name }}</div>
+        <div class="user-role">{{ currentUser()?.roleLabel }}</div>
+      </div>
+      <button (click)="logout()" class="btn-logout" title="تسجيل الخروج" style="border: none; background: transparent; cursor: pointer; color: var(--text-sidebar); display: flex; align-items: center; justify-content: center; padding: 4px; transition: color 0.2s;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </button>
+    </div>
+  }
 </div>
+
+<!-- AI Gradient SVG template references -->
+<svg width="0" height="0" style="position: absolute;">
+  <defs>
+    <linearGradient id="ai-grad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06b6d4" />
+      <stop offset="1" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+</svg>
